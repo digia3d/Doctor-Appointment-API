@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  root to: proc { [200, {}, ['API is running']] }
+  
   mount Rswag::Ui::Engine => '/api-docs'
   mount Rswag::Api::Engine => '/api-docs'
   namespace :api do
@@ -9,11 +11,11 @@ Rails.application.routes.draw do
       end
       post 'users/login', to: 'users#login'
       post '/doctors/:id/appointments', to: 'appointments#create_on_doctors'
-      get '/users/:id/doctors', to: 'doctors#show_user_doctors'   
+      get '/users/:id/doctors', to: 'doctors#show_user_doctors'
       get '/appointments', to: 'appointments#show_all'
       get '/appointments/:id', to: 'appointments#show'
 
-      get '/doctors', to: 'doctors#index'   
+      get '/doctors', to: 'doctors#index'
       get '/doctors/:id', to: 'doctors#show'
       put '/doctors/:id', to: 'doctors#update'
     end
