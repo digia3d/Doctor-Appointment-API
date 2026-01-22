@@ -7,7 +7,7 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins "https://697277489ce0ee58f48a0b7e--doctor-appointment-aleksandra.netlify.app"
+    origins "https://doctor-appointment-aleksandra.netlify.app"
 
     resource "*",
       headers: :any,
